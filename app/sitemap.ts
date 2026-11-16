@@ -14,6 +14,7 @@ const STATIC_PAGES: {
   { path: "/about", priority: 0.8, changeFrequency: "monthly" },
   { path: "/cocktail", priority: 0.7, changeFrequency: "monthly" },
   { path: "/dove-provarci", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/confezioni-regalo-gin", priority: 0.8, changeFrequency: "monthly" },
   { path: "/club", priority: 0.7, changeFrequency: "weekly" },
   { path: "/sostenibilita", priority: 0.5, changeFrequency: "yearly" },
   { path: "/contatti", priority: 0.5, changeFrequency: "yearly" },

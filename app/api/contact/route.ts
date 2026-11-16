@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { createMailTransport, SITE_INBOX } from "@/lib/mailer";
 
 export async function POST(req: NextRequest) {
   try {
@@ -18,31 +18,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const host = process.env.SMTP_HOST || "mail.mundogin.com";
-    const port = Number(process.env.SMTP_PORT || 587);
-    const user = process.env.SMTP_USER || "info@mundogin.com";
-    const pass = process.env.SMTP_PASS;
+    const transporter = createMailTransport();
 
-    if (!pass) {
+    if (!transporter) {
       return NextResponse.json(
         { ok: false, error: "SMTP non configurato (manca password)." },
         { status: 500 }
       );
     }
 
-    const transporter = nodemailer.createTransport({
-      host,
-      port,
-      secure: port === 465, // 465 SSL, 587 STARTTLS
-      auth: {
-        user,
-        pass,
-      },
-    });
-
     await transporter.sendMail({
-      from: `"Mundo Gin" <info@mundogin.com>`,
-      to: "info@mundogin.com",
+      from: `"Mundo Gin" <${SITE_INBOX}>`,
+      to: SITE_INBOX,
       replyTo: email,
       subject: "Nuova richiesta dal form contatti",
       text: `
@@ -66,4 +53,3 @@ ${message}
     );
   }
 }
-

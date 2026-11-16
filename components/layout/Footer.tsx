@@ -20,6 +20,7 @@ const legalLinks = [
   },
   { href: "/termini-e-condizioni", label: "Termini e condizioni" },
   { href: "/sostenibilita", label: "Sostenibilità" },
+  { href: "/confezioni-regalo-gin", label: "Regali aziendali" },
 ];
 
 const socialLinks = [
