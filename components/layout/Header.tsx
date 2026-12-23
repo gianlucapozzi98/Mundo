@@ -25,21 +25,35 @@ const MOBILE_NAV_LINKS = [
 
 const SCROLL_THRESHOLD = 20;
 
+// Solo desktop: su mobile non c'è barra, restano logo, carrello e menu.
 const LIQUID_GLASS_NAV =
-  "border border-white/55 bg-gradient-to-b from-white/55 via-white/35 to-white/25 backdrop-blur-[28px] backdrop-saturate-[1.85] shadow-[0_14px_44px_-10px_rgba(0,0,0,0.18),inset_0_1px_1px_rgba(255,255,255,0.85),inset_0_-1px_0_rgba(255,255,255,0.3)] ring-1 ring-inset ring-white/25";
+  "md:border md:border-white/55 md:bg-gradient-to-b md:from-white/55 md:via-white/35 md:to-white/25 md:backdrop-blur-[28px] md:backdrop-saturate-[1.85] md:shadow-[0_14px_44px_-10px_rgba(0,0,0,0.18),inset_0_1px_1px_rgba(255,255,255,0.85),inset_0_-1px_0_rgba(255,255,255,0.3)] md:ring-1 md:ring-inset md:ring-white/25";
 
 const LIQUID_GLASS_NAV_MOBILE_OPEN =
   "max-md:mx-3 max-md:mt-2 max-md:w-[calc(100%-24px)] max-md:rounded-[1.35rem] max-md:py-3 max-md:border max-md:border-white/50 max-md:bg-gradient-to-b max-md:from-white/45 max-md:via-white/30 max-md:to-white/20 max-md:backdrop-blur-[24px] max-md:backdrop-saturate-[1.75] max-md:shadow-[0_10px_36px_-12px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.75)] max-md:ring-1 max-md:ring-inset max-md:ring-white/20";
 
-const LIQUID_GLASS_BTN =
-  "rounded-full border border-white/50 bg-white/30 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] transition-all duration-300 hover:border-white/70 hover:bg-white/45 hover:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.9)]";
-
 const LIQUID_GLASS_MENU_OPEN =
   "max-md:from-white/55 max-md:via-white/40 max-md:to-white/30 max-md:backdrop-blur-[30px] max-md:backdrop-saturate-[1.9]";
+
+const svgMask = (paths: string) =>
+  `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`
+  )}")`;
+
+const LOGO_MASK = 'url("/images/logo-mask.png")';
+const CART_MASK = svgMask(
+  '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>'
+);
+const MENU_MASK = svgMask('<path d="M4 6h16M4 12h16M4 18h16"/>');
+const CLOSE_MASK = svgMask('<path d="M6 18L18 6M6 6l12 12"/>');
+
+const maskStyle = (mask: string) => ({ maskImage: mask, WebkitMaskImage: mask });
 
 export function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Resta true finché il pannello non ha finito di chiudersi.
+  const [isMenuVisible, setIsMenuVisible] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [cartCount, setCartCount] = useState(0);
 
@@ -71,6 +85,13 @@ export function Header() {
     };
   }, []);
 
+  const toggleMobileMenu = () => {
+    if (!mobileMenuOpen) setIsMenuVisible(true);
+    setMobileMenuOpen(!mobileMenuOpen);
+  };
+
+  // A pannello aperto lo sfondo è sempre chiaro: i segni restano neri.
+  const inkClass = isMenuVisible ? "bg-mundo-black" : "adaptive-ink";
   const linkClass = "text-mundo-black";
   const menuHoverColorClass = "text-mundo-black";
 
@@ -81,11 +102,13 @@ export function Header() {
       <nav
         className={`mx-auto px-4 sm:px-6 lg:px-8 py-4 transition-all duration-500 ease-out ${
           isScrolled
-            ? `max-w-[56rem] mx-3 mt-2 w-[calc(100%-24px)] rounded-[1.35rem] py-[7px] sm:mx-auto sm:w-auto md:mt-3 ${LIQUID_GLASS_NAV}`
-            : mobileMenuOpen
-              ? `max-w-7xl bg-transparent ${LIQUID_GLASS_NAV_MOBILE_OPEN}`
-              : "max-w-7xl bg-transparent"
-        } ${mobileMenuOpen ? LIQUID_GLASS_MENU_OPEN : ""}`}
+            ? `max-w-7xl md:max-w-[56rem] md:mt-3 md:rounded-[1.35rem] md:py-[7px] ${LIQUID_GLASS_NAV}`
+            : "max-w-7xl bg-transparent"
+        } ${
+          isMenuVisible
+            ? `${LIQUID_GLASS_NAV_MOBILE_OPEN} ${LIQUID_GLASS_MENU_OPEN}`
+            : ""
+        }`}
       >
         <div className="relative flex items-center justify-between">
           <div
@@ -177,35 +200,24 @@ export function Header() {
             className="md:hidden inline-flex items-center justify-center shrink-0"
             aria-label="Mundo Gin Home"
           >
-            <img
-              src="/images/Logo 5 n.png"
-              alt="Mundo Gin"
-              className="h-8 w-auto object-contain"
+            <span
+              className={`icon-mask h-8 w-8 ${inkClass}`}
+              style={maskStyle(LOGO_MASK)}
             />
           </Link>
 
-          <div className="md:hidden inline-flex items-center gap-1.5">
+          <div className="md:hidden inline-flex items-center gap-1">
             <Link
               href="/carrello"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg p-2 text-mundo-black transition-colors hover:bg-mundo-black/10"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5"
               aria-label="Carrello"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-5 w-5"
-              >
-                <circle cx="9" cy="21" r="1" />
-                <circle cx="20" cy="21" r="1" />
-                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-              </svg>
+              <span
+                className={`icon-mask h-5 w-5 ${inkClass}`}
+                style={maskStyle(CART_MASK)}
+              />
               {cartCount > 0 && (
-                <span className="inline-flex min-w-[18px] items-center justify-center rounded-full bg-mundo-black px-1.5 text-[10px] font-futura-500 leading-none text-mundo-white">
+                <span className="inline-flex min-w-[18px] items-center justify-center rounded-full bg-mundo-black px-1.5 text-[10px] font-futura-500 leading-none text-mundo-white ring-1 ring-white">
                   {cartCount}
                 </span>
               )}
@@ -215,45 +227,18 @@ export function Header() {
               type="button"
               aria-label="Menu"
               aria-expanded={mobileMenuOpen}
-              className={`shrink-0 p-2.5 text-mundo-black ${LIQUID_GLASS_BTN}`}
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="-mr-2.5 shrink-0 p-2.5"
+              onClick={toggleMobileMenu}
             >
-              {mobileMenuOpen ? (
-                <svg
-                  className="w-6 h-6"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              ) : (
-                <svg
-                  className="w-6 h-6"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                </svg>
-              )}
+              <span
+                className={`icon-mask h-6 w-6 ${inkClass}`}
+                style={maskStyle(mobileMenuOpen ? CLOSE_MASK : MENU_MASK)}
+              />
             </button>
           </div>
         </div>
 
-        <AnimatePresence>
+        <AnimatePresence onExitComplete={() => setIsMenuVisible(false)}>
           {mobileMenuOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
@@ -277,7 +262,7 @@ export function Header() {
                         <span className="text-sm uppercase tracking-wider block static group-hover:-translate-y-full transition-all duration-500">
                           {label}
                         </span>
-                        <span className={`text-sm uppercase tracking-wider block absolute bottom-0 left-0 translate-y-full transition-all duration-500 group-hover:translate-y-0 text-mundo-black`}>
+                        <span className="text-sm uppercase tracking-wider block absolute bottom-0 left-0 translate-y-full transition-all duration-500 group-hover:translate-y-0 text-mundo-black">
                           {label}
                         </span>
                       </div>

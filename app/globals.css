@@ -300,6 +300,30 @@ small,
   }
 }
 
+/* Icone del menu mobile: la forma viene dalla maschera (inline in Header.tsx) */
+.icon-mask {
+  display: block;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+/* Nero sugli sfondi chiari e bianco su quelli scuri: inverte ciò che scorre
+   sotto e porta il contrasto al massimo, così non restano grigi né colori. */
+.adaptive-ink {
+  -webkit-backdrop-filter: blur(3px) grayscale(1) invert(1) contrast(40);
+  backdrop-filter: blur(3px) grayscale(1) invert(1) contrast(40);
+}
+@supports not (
+  (backdrop-filter: invert(1)) or (-webkit-backdrop-filter: invert(1))
+) {
+  .adaptive-ink {
+    background-color: #000;
+  }
+}
+
 /* Check-in: il riquadro QR resta colorato dopo lo scan */
 .club-checkin-flash {
   animation: club-checkin-flash-in 0.18s ease-out;
