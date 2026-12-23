@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
-import { CLUB_EVENTS } from "./club/events";
+import { CLUB_EVENTS, isClubEventOver } from "./club/events";
 
 const STATIC_PAGES: {
   path: string;
@@ -25,9 +25,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
   // Solo le pagine evento linkate pubblicamente da /club.
-  const eventPaths = CLUB_EVENTS.map((event) => event.href).filter(
-    (href): href is string => Boolean(href)
-  );
+  const eventPaths = CLUB_EVENTS.filter((event) => !isClubEventOver(event))
+    .map((event) => event.href)
+    .filter((href): href is string => Boolean(href));
 
   return [
     ...STATIC_PAGES.map(({ path, priority, changeFrequency }) => ({

@@ -11,10 +11,16 @@ import {
 } from "@/components/ui/animated-slideshow";
 import { cn } from "@/lib/utils";
 import { getRegisterableEvent, isEventRegistrationOpen } from "@/lib/club/catalog";
-import { listClubEvents, clubEventDateLabel, type ClubEvent, type ClubEventImageLayout } from "./events";
+import {
+  listClubEvents,
+  clubEventDateLabel,
+  isClubEventOver,
+  type ClubEvent,
+  type ClubEventImageLayout,
+} from "./events";
 
 function eventCta(event: ClubEvent) {
-  if (!event.href) return null;
+  if (!event.href || isClubEventOver(event)) return null;
   const slug = event.href.split("/").filter(Boolean).pop();
   if (!slug) return { href: event.href, label: "Scopri →" };
   const details = getRegisterableEvent(slug);

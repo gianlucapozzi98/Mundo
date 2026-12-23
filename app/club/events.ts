@@ -7,7 +7,10 @@ export type ClubEvent = {
   date: string;
   /** Solo mese dopo l'evento (es. "Settembre 2026"). Se manca, resta `date`. */
   archiveDate?: string;
-  /** Fine evento (ISO); dopo questa ora in lista si mostra `archiveDate`. */
+  /**
+   * Fine evento (ISO); dopo questa ora in lista si mostra `archiveDate` e
+   * sparisce il link alla pagina dell'evento.
+   */
   endsAt?: string;
   /**
    * ISO 8601: se presente, l'evento compare su /club solo da questo momento
@@ -22,11 +25,14 @@ export type ClubEvent = {
   href?: string;
 };
 
+export function isClubEventOver(event: ClubEvent, now = Date.now()) {
+  if (!event.endsAt) return false;
+  return now >= new Date(event.endsAt).getTime();
+}
+
 export function clubEventDateLabel(event: ClubEvent) {
-  if (!event.archiveDate || !event.endsAt) return event.date;
-  return Date.now() < new Date(event.endsAt).getTime()
-    ? event.date
-    : event.archiveDate;
+  if (!event.archiveDate) return event.date;
+  return isClubEventOver(event) ? event.archiveDate : event.date;
 }
 
 /** Aggiorna questa lista man mano che pubblichi nuovi eventi Mundo Club. */
