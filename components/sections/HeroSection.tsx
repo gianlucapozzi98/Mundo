@@ -1,25 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "motion/react";
-
-const HERO_IMAGE = "/images/image-01-hero.jpeg";
+import { HeroLiquid } from "./HeroLiquid";
 
 export function HeroSection() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden">
       <div className="absolute inset-0 z-0 bg-mundo-white" aria-hidden>
         <div className="absolute inset-0">
-          <Image
-            src={HERO_IMAGE}
-            alt=""
-            fill
-            priority
-            fetchPriority="high"
-            sizes="100vw"
-            quality={75}
-            className="hero-home-bg-image"
-          />
+          <HeroLiquid />
         </div>
       </div>
       <div
