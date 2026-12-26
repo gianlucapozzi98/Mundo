@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import {
-  FREE_SHIPPING_THRESHOLD_CENTS,
-  STRIPE_CATALOG,
-} from "@/lib/stripe-catalog";
+  FREE_SHIPPING_THRESHOLD_EUR,
+  getCatalogProduct,
+  toCents,
+} from "@/lib/catalog";
+import { absoluteUrl } from "@/lib/seo";
 
 function siteOrigin(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -44,18 +46,28 @@ export async function POST(req: NextRequest) {
     if (!raw || typeof raw !== "object") continue;
     const { productId, qty } = raw as BodyItem;
     if (typeof productId !== "string" || typeof qty !== "number") continue;
-    const entry = STRIPE_CATALOG[productId];
-    if (!entry || !entry.stripePriceId.trim()) {
+    const product = getCatalogProduct(productId);
+    if (!product) {
       return NextResponse.json(
         { error: "Uno o più prodotti non sono disponibili al checkout." },
         { status: 400 }
       );
     }
     const quantity = Math.min(99, Math.max(1, Math.floor(qty)));
-    subtotalCents += entry.unitAmountCents * quantity;
+    const unitAmountCents = toCents(product.priceEur);
+    subtotalCents += unitAmountCents * quantity;
     lineItems.push({
       quantity,
-      price: entry.stripePriceId,
+      price_data: {
+        currency: "eur",
+        unit_amount: unitAmountCents,
+        product_data: {
+          name: product.checkoutName,
+          images: [absoluteUrl(product.image)],
+          // Letto dopo il pagamento per riconoscere il prodotto.
+          metadata: { productId },
+        },
+      },
     });
   }
 
@@ -73,12 +85,12 @@ export async function POST(req: NextRequest) {
       : 700;
 
   const shippingOptions: Stripe.Checkout.SessionCreateParams.ShippingOption[] =
-    subtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS
+    subtotalCents >= toCents(FREE_SHIPPING_THRESHOLD_EUR)
       ? [
           {
             shipping_rate_data: {
               type: "fixed_amount",
-              display_name: "Spedizione gratuita (da €50)",
+              display_name: `Spedizione gratuita (da €${FREE_SHIPPING_THRESHOLD_EUR})`,
               fixed_amount: { amount: 0, currency: "eur" },
             },
           },
@@ -88,7 +100,7 @@ export async function POST(req: NextRequest) {
             shipping_rate_data: {
               type: "fixed_amount",
               display_name:
-                "Spedizione standard (1-3 giorni lavorativi)\nGratuita sopra i 50,00 €",
+                `Spedizione standard (1-3 giorni lavorativi)\nGratuita da ${FREE_SHIPPING_THRESHOLD_EUR},00 €`,
               fixed_amount: { amount: paidShippingCents, currency: "eur" },
             },
           },
@@ -128,17 +140,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url: session.url });
   } catch (e) {
     console.error("Stripe checkout:", e);
-    if (e instanceof Stripe.errors.StripeError) {
-      if (e.code === "resource_missing") {
-        return NextResponse.json(
-          {
-            error:
-              "Prezzi Stripe non trovati: verifica che chiave e Price ID siano nello stesso ambiente (test o live).",
-          },
-          { status: 500 }
-        );
-      }
-    }
     return NextResponse.json(
       { error: "Errore durante la creazione del pagamento. Riprova." },
       { status: 500 }

@@ -10,6 +10,7 @@ import {
   addToCart,
   type CartLine,
 } from "@/lib/cart";
+import { CATALOG } from "@/lib/catalog";
 import { isBeerProductId } from "@/lib/mundo-beer-product";
 import { trackViewCart } from "@/lib/meta-pixel";
 
@@ -237,7 +238,7 @@ export function CarrelloView() {
               </p>
               <div className="mt-2 flex items-center justify-between gap-3">
                 <p className="font-futura-500 text-sm text-mundo-black">
-                  {formatEur(4)}
+                  {formatEur(CATALOG["gift-pack"].priceEur)}
                 </p>
                 <button
                   type="button"
@@ -247,7 +248,7 @@ export function CarrelloView() {
                       productId: "gift-pack",
                       name: "Gift Pack",
                       subtitle: "Proteggi la tua bottiglia di Mundo Gin",
-                      priceEur: 4,
+                      priceEur: CATALOG["gift-pack"].priceEur,
                       qty: 1,
                       image: "/images/gift%20pack.jpeg",
                     })
@@ -275,7 +276,7 @@ export function CarrelloView() {
               </p>
               <div className="mt-2 flex items-center justify-between gap-3">
                 <p className="font-futura-500 text-sm text-mundo-black">
-                  {formatEur(4.5)}
+                  {formatEur(CATALOG["recoaro-x6"].priceEur)}
                 </p>
                 <button
                   type="button"
@@ -286,7 +287,7 @@ export function CarrelloView() {
                       name: "Acqua Brillante Recoaro (Conf. 6 pz)",
                       subtitle:
                         "Una tonica italiana dal gusto fresco, unico ed inimitabile",
-                      priceEur: 4.5,
+                      priceEur: CATALOG["recoaro-x6"].priceEur,
                       qty: 1,
                       image: "/images/recoaro.png",
                     })

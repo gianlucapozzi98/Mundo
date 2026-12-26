@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Shop | Acquista Mundo Gin e Mundo Beer",
   description:
-    "Acquista online Mundo Gin, il gin italiano al caffè, e Mundo Beer. Spedizione in Italia, gratuita per ordini da 50 €.",
+    "Acquista online Mundo Gin, il gin italiano al caffè, e Mundo Beer. Spedizione in Italia, gratuita per ordini da 55 €.",
   path: "/shop",
 });
 

@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
-import { STRIPE_CATALOG } from "@/lib/stripe-catalog";
 
-const PRICE_TO_PRODUCT = Object.fromEntries(
-  Object.entries(STRIPE_CATALOG).map(([productId, entry]) => [
-    entry.stripePriceId,
-    productId,
-  ]),
-);
+/** Il nostro id prodotto, salvato nei metadata al momento del checkout. */
+function lineProductId(item: Stripe.LineItem) {
+  const product = item.price?.product;
+  if (!product || typeof product === "string" || product.deleted) {
+    return item.price?.id;
+  }
+  return product.metadata.productId ?? item.price?.id;
+}
 
 export async function GET(req: NextRequest) {
   const secret = process.env.STRIPE_SECRET_KEY;
@@ -30,7 +31,7 @@ export async function GET(req: NextRequest) {
 
   try {
     const session = await stripe.checkout.sessions.retrieve(sessionId, {
-      expand: ["line_items.data.price"],
+      expand: ["line_items.data.price.product"],
     });
 
     if (session.payment_status !== "paid") {
@@ -45,11 +46,9 @@ export async function GET(req: NextRequest) {
     const contentIds: string[] = [];
 
     for (const item of lineItems) {
-      const priceId =
-        typeof item.price === "string" ? item.price : item.price?.id;
-      if (!priceId) continue;
+      const productId = lineProductId(item);
+      if (!productId) continue;
 
-      const productId = PRICE_TO_PRODUCT[priceId] ?? priceId;
       const quantity = item.quantity ?? 1;
 
       contentIds.push(productId);

@@ -1,3 +1,4 @@
+import { getCatalogProduct } from "@/lib/catalog";
 import { trackAddToCart } from "@/lib/meta-pixel";
 
 export const CART_STORAGE_KEY = "mundo-cart";
@@ -19,13 +20,21 @@ function dispatchCartUpdated() {
   }, 0);
 }
 
+/** I carrelli salvati possono avere un prezzo vecchio: vale quello attuale. */
+function withCurrentPrice(line: CartLine): CartLine {
+  const product = getCatalogProduct(line.productId);
+  return product ? { ...line, priceEur: product.priceEur } : line;
+}
+
 export function getCart(): CartLine[] {
   if (typeof window === "undefined") return [];
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
-    return Array.isArray(parsed) ? (parsed as CartLine[]) : [];
+    return Array.isArray(parsed)
+      ? (parsed as CartLine[]).map(withCurrentPrice)
+      : [];
   } catch {
     return [];
   }
