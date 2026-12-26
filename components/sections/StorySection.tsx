@@ -22,10 +22,11 @@ export function StorySection() {
           className="relative aspect-[4/5] overflow-hidden rounded-lg lg:order-2 lg:col-span-5"
         >
           <Image
-            src="/images/mundo-gin-italian-coffee-dry-gin.png"
+            src="/images/mundo-gin-sabbia.webp"
             alt="Bottiglia di Mundo Gin sulla sabbia"
             fill
-            sizes="(min-width: 1024px) 42vw, 100vw"
+            quality={90}
+            sizes="(min-width: 1600px) 640px, (min-width: 1024px) 42vw, 100vw"
             className="object-cover"
           />
           <div
