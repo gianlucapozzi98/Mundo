@@ -7,7 +7,6 @@ import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
 import {
   MUNDO_BEER_HOME_VIDEO,
   MUNDO_BEER_IMAGE,
-  MUNDO_BEER_VARIANTS,
 } from "@/lib/mundo-beer-product";
 
 export function BeerPreorderSection() {
@@ -77,42 +76,22 @@ export function BeerPreorderSection() {
           <p className="font-futura-500 text-2xl leading-tight text-balance lg:text-4xl">
             È finalmente disponibile.
           </p>
-          <div className="mt-6 grid gap-9 lg:mt-10 lg:grid-cols-2 lg:gap-10">
-            <div className="font-futura-400 text-lg leading-relaxed text-mundo-black/75">
-              <p>
-                Leggera, rinfrescante e facile da bere, nasce per condividere
-                momenti, persone ed esperienze.
-              </p>
-              <p className="mt-5">
-                Scegli il pack che preferisci e scopri il nuovo modo di vivere
-                Mundo.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-futura-500 text-xs uppercase tracking-[0.2em] text-mundo-black/65">
-                I pack
-              </h3>
-              <ul className="mt-3 font-futura-400 text-lg">
-                {MUNDO_BEER_VARIANTS.map(({ id, label, priceDisplay }) => (
-                  <li
-                    key={id}
-                    className="flex justify-between gap-4 border-b border-mundo-black/20 py-2.5"
-                  >
-                    <span>{label}</span>
-                    <span className="tabular-nums text-mundo-black/75">
-                      {priceDisplay}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/shop/mundo-beer"
-                className="mt-7 inline-flex min-h-[48px] items-center rounded-lg bg-mundo-black px-8 font-futura-500 text-mundo-white transition-colors hover:bg-mundo-black/80"
-              >
-                Acquista
-              </Link>
-            </div>
+          <div className="mt-6 grid gap-5 font-futura-400 text-lg leading-relaxed text-mundo-black/75 lg:mt-10 lg:grid-cols-2 lg:gap-10">
+            <p>
+              Leggera, rinfrescante e facile da bere, nasce per condividere
+              momenti, persone ed esperienze.
+            </p>
+            <p>
+              Scegli il pack che preferisci e scopri il nuovo modo di vivere
+              Mundo.
+            </p>
           </div>
+          <Link
+            href="/shop/mundo-beer"
+            className="mt-9 inline-flex min-h-[48px] items-center rounded-lg bg-mundo-black px-8 font-futura-500 text-mundo-white transition-colors hover:bg-mundo-black/80"
+          >
+            Acquista
+          </Link>
         </motion.div>
       </div>
     </section>
