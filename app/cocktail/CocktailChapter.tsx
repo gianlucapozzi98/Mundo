@@ -116,17 +116,12 @@ export function CocktailChapter({
 
 function ChapterTitle({ cocktail }: { cocktail: Cocktail }) {
   return (
-    <>
-      <p className="font-futura-500 text-lg tabular-nums lg:text-2xl">
-        {cocktail.time}
-      </p>
-      <h2 className="mt-2 font-futura-500 text-[16.5vw] font-medium uppercase leading-[0.88] tracking-[-0.03em] lg:text-[8vw]">
-        {cocktail.name.split(" ").map((word) => (
-          <span key={word} className="block">
-            {word}{" "}
-          </span>
-        ))}
-      </h2>
-    </>
+    <h2 className="font-futura-500 text-[16.5vw] font-medium uppercase leading-[0.88] tracking-[-0.03em] lg:text-[8vw]">
+      {cocktail.name.split(" ").map((word) => (
+        <span key={word} className="block">
+          {word}{" "}
+        </span>
+      ))}
+    </h2>
   );
 }

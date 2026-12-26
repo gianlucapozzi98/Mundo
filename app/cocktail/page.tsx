@@ -44,7 +44,7 @@ export default function CocktailPage() {
 
       <section className="px-4 py-28 text-center sm:px-6 lg:py-44">
         <p className="mx-auto font-futura-500 text-[8.6vw] uppercase leading-[1.05] tracking-[-0.02em] sm:text-5xl lg:text-7xl">
-          <span className="block">Quattro ore,</span>{" "}
+          <span className="block">Quattro cocktail,</span>{" "}
           <span className="block">quattro storie,</span>{" "}
           <span className="block">una sola bottiglia.</span>
         </p>

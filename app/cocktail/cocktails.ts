@@ -1,7 +1,5 @@
 export type Cocktail = {
   id: string;
-  /** Ora della serata in cui è ambientato il racconto. */
-  time: string;
   name: string;
   image: string;
   author: string;
@@ -15,7 +13,6 @@ export type Cocktail = {
 export const COCKTAILS: Cocktail[] = [
   {
     id: "mundo-negroni",
-    time: "19:00",
     name: "Mundo Negroni",
     image: "/images/Negroni.jpeg",
     author: "Mundo Gin",
@@ -31,7 +28,6 @@ export const COCKTAILS: Cocktail[] = [
   },
   {
     id: "mundo-tonic",
-    time: "21:30",
     name: "Mundo Tonic",
     image: "/images/gin tonic.png",
     author: "Mundo Gin",
@@ -45,7 +41,6 @@ export const COCKTAILS: Cocktail[] = [
   },
   {
     id: "espresso-mundo",
-    time: "23:45",
     name: "Espresso Mundo",
     image: "/images/espr m.jpeg",
     author: "Mundo Gin",
@@ -62,7 +57,6 @@ export const COCKTAILS: Cocktail[] = [
   },
   {
     id: "dormo-domani",
-    time: "02:00",
     name: "Dormo Domani",
     image: "/images/dormo.domani.drink.by.eterno.milano.jpg",
     author: "Eterno Milano",

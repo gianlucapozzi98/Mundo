@@ -48,18 +48,15 @@ export function CocktailHero() {
         </h1>
         <nav
           aria-label="I quattro cocktail"
-          className="mt-7 grid grid-cols-4 gap-3 border-t border-mundo-white/35 pt-4 lg:mt-9"
+          className="mt-7 grid grid-cols-2 gap-x-3 border-t border-mundo-white/35 pt-2 md:grid-cols-4 md:pt-3 lg:mt-9"
         >
           {COCKTAILS.map((cocktail) => (
             <a
               key={cocktail.id}
               href={`#${cocktail.id}`}
-              className="group font-futura-500 text-sm tabular-nums md:text-base"
+              className="py-2 font-futura-500 text-base text-mundo-white/80 transition-colors hover:text-mundo-white"
             >
-              {cocktail.time}
-              <span className="sr-only md:not-sr-only md:ml-3 md:text-mundo-white/65 md:transition-colors md:group-hover:text-mundo-white">
-                {cocktail.name}
-              </span>
+              {cocktail.name}
             </a>
           ))}
         </nav>
