@@ -58,10 +58,11 @@ export default function ShopPage() {
           >
             <article>
               <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+                {/* Altezza e offset in % del riquadro: la base della lattina poggia alla stessa quota della bottiglia */}
                 <img
                   src={MUNDO_BEER_IMAGE}
                   alt="Mundo Beer"
-                  className="absolute inset-0 h-full w-full scale-110 object-contain p-6 transition-transform duration-500 group-hover:scale-[1.12]"
+                  className="absolute bottom-[-0.35%] left-1/2 h-[81.25%] w-auto max-w-none origin-[50%_92%] -translate-x-1/2 transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </div>
               <div className="mt-3.5 flex items-baseline justify-between gap-3 sm:mt-4">
