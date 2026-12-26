@@ -1,7 +1,10 @@
-import { Metadata } from "next";
-import { PageHero } from "@/components/sections/PageHero";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { CocktailChapter } from "./CocktailChapter";
+import { CocktailHero } from "./CocktailHero";
+import { COCKTAILS } from "./cocktails";
 
 export const metadata: Metadata = pageMetadata({
   title: "Cocktail con gin al caffè | Ricette Mundo Gin",
@@ -10,218 +13,115 @@ export const metadata: Metadata = pageMetadata({
   path: "/cocktail",
 });
 
-const COCK_GALLERY = [
-  "/images/cocktail-evento-mundo-gin.png",
+const BAR_GALLERY = [
   "/images/negroni-cocktail-evento-mundo-gin.jpg",
-  "/images/cocktail-negroni-evento-mundo-gin.png",
+  "/images/cock7.jpeg",
   "/images/cock4.jpg",
   "/images/cock5.jpeg",
   "/images/cock6.jpg",
-  "/images/cock7.jpeg",
 ];
 
-const COCKTAIL_RECIPES = [
-  {
-    name: "Mundo Tonic",
-    image: "/images/gin tonic.png",
-    author: "Mundo Gin",
-    ingredients: ["50 ml Mundo Gin", "150 ml acqua tonica secca"],
-  },
-  {
-    name: "Mundo Negroni",
-    image: "/images/Negroni.jpeg",
-    author: "Mundo Gin",
-    ingredients: [
-      "30 ml Mundo Gin",
-      "30 ml bitter",
-      "30 ml vermouth rosso",
-      "Scorza d'arancia",
-    ],
-  },
-  {
-    name: "Espresso Mundo",
-    image: "/images/espr m.jpeg",
-    author: "Mundo Gin",
-    ingredients: [
-      "50 ml Mundo Gin",
-      "30 ml liquore al caffè",
-      "10 ml sciroppo di zucchero",
-      "Caffè espresso",
-      "3 chicchi di caffè",
-    ],
-  },
-  {
-    name: "Dormo Domani",
-    image: "/images/dormo.domani.drink.by.eterno.milano.jpg",
-    author: "Eterno Milano",
-    ingredients: ["Mundo Gin", "Vermouth", "Campari"],
-  },
-];
-
-const recipesJsonLd = COCKTAIL_RECIPES.map((recipe) => ({
+const recipesJsonLd = COCKTAILS.map((cocktail) => ({
   "@context": "https://schema.org",
   "@type": "Recipe",
-  name: recipe.name,
-  image: absoluteUrl(recipe.image),
-  url: absoluteUrl("/cocktail"),
-  description: `${recipe.name}: cocktail con Mundo Gin, Italian Coffee Dry Gin.`,
+  name: cocktail.name,
+  image: absoluteUrl(cocktail.image),
+  url: absoluteUrl(`/cocktail#${cocktail.id}`),
+  description: `${cocktail.name}: cocktail con Mundo Gin, Italian Coffee Dry Gin.`,
   recipeCategory: "Cocktail",
   recipeYield: "1 cocktail",
-  author: { "@type": "Organization", name: recipe.author },
-  recipeIngredient: recipe.ingredients,
+  author: { "@type": "Organization", name: cocktail.author },
+  recipeIngredient: cocktail.ingredients.map(({ name, amount }) =>
+    amount ? `${amount} ${name}` : name,
+  ),
 }));
 
 export default function CocktailPage() {
   return (
-    <div className="pt-24 sm:pt-28 bg-[#F2F2F2]">
+    <div className="bg-mundo-black text-mundo-white">
       <JsonLd data={recipesJsonLd} />
-      <PageHero
-        title="Cocktail"
-        subtitle="Cocktail pensati per esaltare ogni sfumatura di Mundo, tra equilibrio, carattere e creatività."
-        subtitleSingleLineDesktop
-      />
+      <CocktailHero />
 
-      <section className="py-16 sm:py-20 lg:py-32 bg-[#F2F2F2]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start mb-20">
-            <div className="aspect-[4/5] max-w-[420px] w-full rounded-lg overflow-hidden mx-auto self-start">
-              <img
-                src="/images/gin tonic.png?v=2"
-                alt="Mundo Tonic"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="self-center max-w-[420px] w-full mx-auto">
-              <h2 className="text-mundo-black font-futura-500 font-medium text-3xl sm:text-4xl mb-6">
-                Mundo Tonic
-              </h2>
-              <p className="font-futura-400 text-mundo-black/80 text-[22px] leading-relaxed mb-4">
-                Ingredienti:
-              </p>
-              <ul className="list-disc space-y-2 pl-6 font-futura-400 text-[22px] leading-relaxed text-mundo-black/80">
-                <li>Mundo Gin - 50 ml</li>
-                <li>Acqua tonica secca - 150 ml</li>
-              </ul>
-            </div>
-          </div>
+      <section className="px-4 py-28 text-center sm:px-6 lg:py-44">
+        <p className="mx-auto font-futura-500 text-[8.6vw] uppercase leading-[1.05] tracking-[-0.02em] sm:text-5xl lg:text-7xl">
+          <span className="block">Quattro ore,</span>{" "}
+          <span className="block">quattro storie,</span>{" "}
+          <span className="block">una sola bottiglia.</span>
+        </p>
+        <p className="mx-auto mt-8 max-w-[46ch] font-futura-400 text-lg leading-relaxed text-mundo-white/75 lg:text-xl">
+          Ogni cocktail è un momento della notte, dall&apos;aperitivo
+          all&apos;ultimo giro di chiacchiere. In ognuno il caffè di Mundo si fa
+          sentire in modo diverso.
+        </p>
+      </section>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start mb-20">
-            <div className="order-2 lg:order-1 self-center max-w-[420px] w-full mx-auto">
-              <h2 className="text-mundo-black font-futura-500 font-medium text-3xl sm:text-4xl mb-6">
-                Mundo Negroni
-              </h2>
-              <p className="font-futura-400 text-mundo-black/80 text-[22px] leading-relaxed mb-4">
-                Ingredienti:
-              </p>
-              <ul className="list-disc space-y-2 pl-6 font-futura-400 text-[22px] leading-relaxed text-mundo-black/80">
-                <li>Mundo Gin - 30 ml</li>
-                <li>Bitter - 30 ml</li>
-                <li>Vermouth rosso - 30 ml</li>
-                <li>Garnish - Scorza d&apos;arancia</li>
-              </ul>
-            </div>
-            <div className="aspect-[4/5] max-w-[420px] w-full order-1 lg:order-2 rounded-lg overflow-hidden mx-auto self-start">
-              <img
-                src="/images/Negroni.jpeg"
-                alt="Mundo Negroni"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
+      {COCKTAILS.map((cocktail, index) => (
+        <CocktailChapter
+          key={cocktail.id}
+          cocktail={cocktail}
+          photoOnRight={index % 2 === 1}
+        />
+      ))}
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start mb-20">
-            <div className="aspect-[4/5] max-w-[420px] w-full rounded-lg overflow-hidden mx-auto self-start">
+      <section
+        className="border-t border-mundo-white/25 py-16 lg:py-28"
+        aria-labelledby="dietro-al-bancone"
+      >
+        <h2
+          id="dietro-al-bancone"
+          className="px-4 font-futura-500 text-4xl font-medium uppercase tracking-[-0.02em] sm:px-6 lg:px-10 lg:text-6xl"
+        >
+          Dietro al bancone
+        </h2>
+        {/* Mobile: slider manuale */}
+        <div className="scrollbar-hide mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 lg:hidden">
+          {BAR_GALLERY.map((src, index) => (
+            <img
+              key={src}
+              src={src}
+              alt={`Preparazione di un cocktail con Mundo Gin, foto ${index + 1}`}
+              loading="lazy"
+              className="aspect-[4/5] w-[74vw] max-w-[320px] shrink-0 snap-center rounded-lg object-cover"
+            />
+          ))}
+        </div>
+        {/* Desktop: slider automatico infinito */}
+        <div className="mt-12 hidden overflow-hidden lg:block">
+          <div className="cock-marquee-track">
+            {[...BAR_GALLERY, ...BAR_GALLERY].map((src, index) => (
               <img
-                src="/images/espr%20m.jpeg"
-                alt="Espresso Mundo"
-                className="w-full h-full object-cover"
+                key={`${src}-${index}`}
+                src={src}
+                alt={
+                  index < BAR_GALLERY.length
+                    ? `Preparazione di un cocktail con Mundo Gin, foto ${index + 1}`
+                    : ""
+                }
+                loading="lazy"
+                className="aspect-[4/5] w-[420px] shrink-0 rounded-lg object-cover"
               />
-            </div>
-            <div className="self-center max-w-[420px] w-full mx-auto">
-              <h2 className="text-mundo-black font-futura-500 font-medium text-3xl sm:text-4xl mb-6">
-                Espresso Mundo
-              </h2>
-              <p className="font-futura-400 text-mundo-black/80 text-[22px] leading-relaxed mb-4">
-                Ingredienti:
-              </p>
-              <ul className="list-disc space-y-2 pl-6 font-futura-400 text-[22px] leading-relaxed text-mundo-black/80">
-                <li>Mundo Gin - 50 ml</li>
-                <li>Liquore al caffe - 30 ml</li>
-                <li>Sciroppo di zucchero - 10 ml</li>
-                <li>Caffe espresso</li>
-                <li>Garnish - 3 chicchi di caffe</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            <div className="order-2 lg:order-1 self-center max-w-[420px] w-full mx-auto">
-              <h2 className="text-mundo-black font-futura-500 font-medium text-3xl sm:text-4xl mb-6">
-                Dormo Domani by{" "}
-                <a
-                  href="https://www.eternomilano.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-4 transition-colors hover:text-mundo-black/70"
-                >
-                  Eterno Milano
-                </a>
-              </h2>
-              <p className="font-futura-400 text-mundo-black/80 text-[22px] leading-relaxed mb-4">
-                Ingredienti:
-              </p>
-              <ul className="list-disc space-y-2 pl-6 font-futura-400 text-[22px] leading-relaxed text-mundo-black/80">
-                <li>Mundo Gin</li>
-                <li>Vermouth</li>
-                <li>Campari</li>
-              </ul>
-            </div>
-            <div className="aspect-[4/5] max-w-[420px] w-full order-1 lg:order-2 rounded-lg overflow-hidden mx-auto self-start">
-              <img
-                src="/images/dormo.domani.drink.by.eterno.milano.jpg"
-                alt="Dormo Domani by Eterno Milano"
-                className="w-full h-full object-cover"
-              />
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#F2F2F2] pb-16 sm:pb-20 lg:pb-24">
-        {/* Mobile: slider manuale */}
-        <div className="w-full overflow-x-auto scrollbar-hide snap-x snap-mandatory lg:hidden">
-          <div className="flex gap-4 px-4 min-w-max">
-            {COCK_GALLERY.map((src, index) => (
-              <div
-                key={`mobile-${src}`}
-                className="snap-start shrink-0 w-[280px] aspect-[4/5] rounded-lg overflow-hidden"
-              >
-                <img
-                  src={src}
-                  alt={`Cocktail gallery ${index + 1}`}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Desktop: slider automatico infinito */}
-        <div className="hidden lg:block w-full overflow-hidden">
-          <div className="cock-marquee-track">
-            {[...COCK_GALLERY, ...COCK_GALLERY].map((src, index) => (
-              <div
-                key={`desktop-${src}-${index}`}
-                className="shrink-0 w-[420px] aspect-[4/5] rounded-lg overflow-hidden"
-              >
-                <img
-                  src={src}
-                  alt={`Cocktail gallery ${(index % COCK_GALLERY.length) + 1}`}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            ))}
-          </div>
+      <section className="border-t border-mundo-white/25 px-4 py-28 text-center sm:px-6 lg:py-40">
+        <h2 className="mx-auto max-w-[14ch] font-futura-500 text-[12vw] font-medium uppercase leading-[0.95] tracking-[-0.03em] text-balance lg:text-8xl">
+          La prossima storia la versi tu
+        </h2>
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <Link
+            href="/shop/mundo-gin"
+            className="inline-flex min-h-[48px] items-center rounded-lg bg-mundo-white px-8 font-futura-500 text-mundo-black transition-colors hover:bg-mundo-white/85"
+          >
+            Acquista Mundo Gin
+          </Link>
+          <Link
+            href="/dove-provarci"
+            className="inline-flex min-h-[48px] items-center rounded-lg border border-mundo-white/40 px-8 font-futura-500 transition-colors hover:border-mundo-white"
+          >
+            Dove provarlo
+          </Link>
         </div>
       </section>
     </div>

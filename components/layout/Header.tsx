@@ -25,6 +25,9 @@ const MOBILE_NAV_LINKS = [
 
 const SCROLL_THRESHOLD = 20;
 
+/** Pagine che si aprono su uno sfondo scuro: menu desktop in bianco. */
+const DARK_OPENING_PATHS = ["/cocktail"];
+
 // Solo desktop: su mobile non c'è barra, restano logo, carrello e menu.
 const LIQUID_GLASS_NAV =
   "md:border md:border-white/55 md:bg-gradient-to-b md:from-white/55 md:via-white/35 md:to-white/25 md:backdrop-blur-[28px] md:backdrop-saturate-[1.85] md:shadow-[0_14px_44px_-10px_rgba(0,0,0,0.18),inset_0_1px_1px_rgba(255,255,255,0.85),inset_0_-1px_0_rgba(255,255,255,0.3)] md:ring-1 md:ring-inset md:ring-white/25";
@@ -92,6 +95,8 @@ export function Header() {
 
   // A pannello aperto lo sfondo è sempre chiaro: i segni restano neri.
   const inkClass = isMenuVisible ? "bg-mundo-black" : "adaptive-ink";
+  const desktopInkClass =
+    !isScrolled && DARK_OPENING_PATHS.includes(pathname) ? "invert" : "";
   const linkClass = "text-mundo-black";
   const menuHoverColorClass = "text-mundo-black";
 
@@ -114,7 +119,7 @@ export function Header() {
           <div
             className={`hidden md:grid md:grid-cols-[1fr_auto_1fr] items-center w-full ${
               isScrolled ? "gap-[25px]" : "gap-[65px]"
-            }`}
+            } ${desktopInkClass}`}
           >
             <ul
               className="flex items-center justify-end gap-6 lg:gap-8 font-futura-500 font-medium text-base"
@@ -171,7 +176,7 @@ export function Header() {
 
           <Link
             href="/carrello"
-            className="absolute right-0 top-1/2 hidden -translate-y-1/2 items-center justify-center gap-1.5 rounded-lg p-2 text-mundo-black transition-colors hover:bg-mundo-black/10 md:inline-flex"
+            className={`absolute right-0 top-1/2 hidden -translate-y-1/2 items-center justify-center gap-1.5 rounded-lg p-2 text-mundo-black transition-colors hover:bg-mundo-black/10 md:inline-flex ${desktopInkClass}`}
             aria-label="Carrello"
           >
             <svg
