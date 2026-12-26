@@ -11,7 +11,7 @@ const BOTANICHE = [
   { id: 1, name: "Ginepro", image: "/images/mundo-gin-ginepro.png" },
   { id: 2, name: "Coriandolo", image: "/images/Coriandolo.png" },
   { id: 3, name: "Cardamomo", image: "/images/Cardamomo.png" },
-  { id: 4, name: "Scorza d'arancia", image: "/images/Scorza d'arancia.png" },
+  { id: 4, name: "Scorza d'arancia", image: "/images/scorza-arancia.png" },
   { id: 5, name: "Caffè", image: "/images/Caffe.png" },
   { id: 6, name: "Rosmarino", image: "/images/Rosmarino.png" },
   { id: 7, name: "Liquirizia", image: "/images/Liquirizia.png" },
