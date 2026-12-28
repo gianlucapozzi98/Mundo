@@ -388,6 +388,7 @@ const LOCATIONS_RAW: Location[] = [
     lng: 9.5926768,
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=Aqvagiusta%2C%20Viale%20Oriano%2020%2C%2024047%20Treviglio%20BG",
+    instagramUrl: "https://www.instagram.com/aqvagiusta_/",
   },
 ];
 
