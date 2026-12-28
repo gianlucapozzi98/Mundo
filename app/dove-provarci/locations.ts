@@ -377,6 +377,18 @@ const LOCATIONS_RAW: Location[] = [
     mapUrl: "https://maps.app.goo.gl/wD76s7QSCVLxhSEX6",
     instagramUrl: "https://www.instagram.com/veroamore.lab/",
   },
+  {
+    id: "33",
+    name: "Aqvagiusta",
+    address: "Viale Oriano, 20",
+    city: "Treviglio",
+    cap: "24047",
+    province: "BG",
+    lat: 45.5193544,
+    lng: 9.5926768,
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=Aqvagiusta%2C%20Viale%20Oriano%2020%2C%2024047%20Treviglio%20BG",
+  },
 ];
 
 export const LOCATIONS = [...LOCATIONS_RAW].sort((a, b) =>
