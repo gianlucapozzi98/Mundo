@@ -106,7 +106,7 @@ export function MundoClubEvents() {
       <div className="mb-6 flex items-end justify-between px-4 sm:px-6 lg:mb-[2.4vw] lg:px-10">
         <h2
           id="club-events-title"
-          className="font-futura-500 text-[26vw] font-medium uppercase leading-[0.88] tracking-[-0.03em] md:text-[17vw]"
+          className="font-futura-500 text-[20.8vw] font-medium uppercase leading-[0.88] tracking-[-0.03em] md:text-[13.6vw]"
         >
           Eventi
         </h2>

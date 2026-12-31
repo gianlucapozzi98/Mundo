@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { MundoClubHero } from "./MundoClubHero";
 import { MundoClubClosing } from "./MundoClubClosing";
 import { MundoClubEvents } from "./MundoClubEvents";
+import { MundoClubMoments } from "./MundoClubMoments";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -15,6 +16,7 @@ export default function MundoClubPage() {
   return (
     <div className="bg-black">
       <MundoClubHero />
+      <MundoClubMoments />
       <MundoClubEvents />
       <MundoClubClosing />
     </div>
