@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { MundoClubHero } from "./MundoClubHero";
+import { MundoClubClosing } from "./MundoClubClosing";
 import { MundoClubEvents } from "./MundoClubEvents";
 import { pageMetadata } from "@/lib/seo";
 
@@ -15,6 +16,7 @@ export default function MundoClubPage() {
     <div className="bg-black">
       <MundoClubHero />
       <MundoClubEvents />
+      <MundoClubClosing />
     </div>
   );
 }
