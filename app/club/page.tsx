@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { MundoClubCollage } from "./MundoClubCollage";
+import { MundoClubHero } from "./MundoClubHero";
 import { MundoClubEvents } from "./MundoClubEvents";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 export default function MundoClubPage() {
   return (
     <div className="bg-[#F2F2F2]">
-      <MundoClubCollage />
+      <MundoClubHero />
       <MundoClubEvents />
     </div>
   );
