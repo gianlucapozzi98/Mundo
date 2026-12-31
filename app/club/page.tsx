@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function MundoClubPage() {
   return (
-    <div className="bg-[#F2F2F2]">
+    <div className="bg-black">
       <MundoClubHero />
       <MundoClubEvents />
     </div>

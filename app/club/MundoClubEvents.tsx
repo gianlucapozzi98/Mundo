@@ -1,22 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import {
-  HoverSlider,
-  HoverSliderImage,
-  HoverSliderImageWrap,
-  TextStaggerHover,
-  useHoverSliderContext,
-} from "@/components/ui/animated-slideshow";
-import { cn } from "@/lib/utils";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getRegisterableEvent, isEventRegistrationOpen } from "@/lib/club/catalog";
+import { cn } from "@/lib/utils";
 import {
   listClubEvents,
   clubEventDateLabel,
   isClubEventOver,
   type ClubEvent,
-  type ClubEventImageLayout,
 } from "./events";
 
 function eventCta(event: ClubEvent) {
@@ -31,222 +25,123 @@ function eventCta(event: ClubEvent) {
   return null;
 }
 
-const TARGET_RATIO = 4 / 5;
-const RATIO_TOLERANCE = 0.04;
-
-function getImageClasses(
-  layout: ClubEventImageLayout,
-  autoFit: "contain" | "cover",
-) {
-  if (layout === "fill") {
-    return "size-full rounded-none object-cover object-center";
-  }
-  if (layout === "fill-bottom") {
-    return "size-full rounded-none object-cover object-bottom";
-  }
-  return cn(
-    "block rounded-2xl object-center",
-    autoFit === "contain"
-      ? "max-h-full max-w-full object-contain"
-      : "size-full object-cover",
-  );
-}
-
-function EventCoverImage({
-  index,
-  imageUrl,
-  alt,
-  imageLayout,
-}: {
-  index: number;
-  imageUrl: string;
-  alt: string;
-  imageLayout: ClubEventImageLayout;
-}) {
-  const [autoFit, setAutoFit] = useState<"contain" | "cover">("cover");
-
-  const wrapperClass =
-    imageLayout === "fill-bottom"
-      ? "flex size-full items-end justify-stretch overflow-hidden"
-      : "flex size-full items-center justify-center overflow-hidden";
+function EventPoster({ event }: { event: ClubEvent }) {
+  const cta = eventCta(event);
 
   return (
-    <div className={wrapperClass}>
-      <HoverSliderImage
-        index={index}
-        imageUrl={imageUrl}
-        alt={alt}
-        className={getImageClasses(imageLayout, autoFit)}
-        loading="eager"
-        decoding="async"
-        onLoad={(event) => {
-          if (imageLayout !== "fit") return;
-          const img = event.currentTarget;
-          const ratio = img.naturalWidth / img.naturalHeight;
-          setAutoFit(
-            Math.abs(ratio - TARGET_RATIO) <= RATIO_TOLERANCE
-              ? "contain"
-              : "cover",
-          );
-        }}
-      />
-    </div>
-  );
-}
-
-function MobileInlineCover({
-  imageUrl,
-  alt,
-  imageLayout,
-}: {
-  imageUrl: string;
-  alt: string;
-  imageLayout: ClubEventImageLayout;
-}) {
-  const [autoFit, setAutoFit] = useState<"contain" | "cover">("cover");
-
-  return (
-    <div className="mt-4 aspect-[4/5] w-full overflow-hidden rounded-2xl shadow-[0_24px_60px_-24px_rgba(0,0,0,0.35)] ring-1 ring-mundo-black/10">
-      <div
-        className={
-          imageLayout === "fill-bottom"
-            ? "flex size-full items-end justify-stretch overflow-hidden"
-            : "flex size-full items-center justify-center overflow-hidden"
-        }
-      >
-        <img
-          src={imageUrl}
-          alt={alt}
-          className={getImageClasses(imageLayout, autoFit)}
-          loading="eager"
-          decoding="async"
-          onLoad={(event) => {
-            if (imageLayout !== "fit") return;
-            const img = event.currentTarget;
-            const ratio = img.naturalWidth / img.naturalHeight;
-            setAutoFit(
-              Math.abs(ratio - TARGET_RATIO) <= RATIO_TOLERANCE
-                ? "contain"
-                : "cover",
-            );
-          }}
+    <li className="w-[76vw] shrink-0 snap-start sm:w-[42vw] lg:w-[27vw]">
+      <div className="relative aspect-[4/5] overflow-hidden bg-white/5">
+        <Image
+          src={event.imageUrl}
+          alt={`Locandina ${event.title}`}
+          fill
+          quality={90}
+          sizes="(min-width: 1024px) 27vw, (min-width: 640px) 42vw, 76vw"
+          draggable={false}
+          className={cn(
+            "object-cover",
+            event.imageLayout === "fill-bottom" && "object-bottom",
+          )}
         />
       </div>
-    </div>
-  );
-}
-
-function MobileEventsList() {
-  const { activeSlide, changeSlide } = useHoverSliderContext();
-  const events = listClubEvents();
-
-  return (
-    <div className="flex w-full flex-col space-y-8 lg:hidden">
-      {events.map((event, index) => {
-        const isActive = activeSlide === index;
-        const cta = eventCta(event);
-        return (
-          <div key={event.id} className="group">
-            <div
-              role="presentation"
-              onClick={() => changeSlide(index)}
-              className="w-full text-left"
-            >
-              <TextStaggerHover
-                index={index}
-                text={event.title}
-                className="cursor-pointer font-futura-500 text-3xl font-bold uppercase leading-[0.8] tracking-tighter text-mundo-black sm:text-4xl sm:leading-[0.85]"
-                aria-expanded={isActive}
-              />
-            </div>
-
-            {isActive ? (
-              <MobileInlineCover
-                imageUrl={event.imageUrl}
-                alt={event.title}
-                imageLayout={event.imageLayout}
-              />
-            ) : null}
-
-            <p className="mt-2 font-futura-400 text-sm text-mundo-black/60 sm:text-base">
-              {clubEventDateLabel(event)} · {event.location}
-            </p>
-            {cta ? (
-              <Link
-                href={cta.href}
-                className="mt-2 inline-block font-futura-500 text-xs uppercase tracking-[0.14em] text-mundo-black/70 underline-offset-4 hover:text-mundo-black hover:underline"
-              >
-                {cta.label}
-              </Link>
-            ) : null}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-function DesktopEventsLayout() {
-  const events = listClubEvents();
-  return (
-    <div className="hidden lg:flex lg:flex-row lg:items-center lg:justify-between lg:gap-16">
-      <div className="flex w-full max-w-xl flex-col space-y-6">
-        {events.map((event, index) => {
-          const cta = eventCta(event);
-          return (
-            <div key={event.id} className="group">
-              <TextStaggerHover
-                index={index}
-                text={event.title}
-                className="cursor-pointer font-futura-500 text-5xl font-bold uppercase leading-[0.9] tracking-tighter text-mundo-black"
-              />
-              <p className="mt-1 font-futura-400 text-base text-mundo-black/60">
-                {clubEventDateLabel(event)} · {event.location}
-              </p>
-              {cta ? (
-                <Link
-                  href={cta.href}
-                  className="mt-2 inline-block font-futura-500 text-xs uppercase tracking-[0.14em] text-mundo-black/70 underline-offset-4 hover:text-mundo-black hover:underline"
-                >
-                  {cta.label}
-                </Link>
-              ) : null}
-            </div>
-          );
-        })}
-      </div>
-
-      <HoverSliderImageWrap className="aspect-[4/5] w-full max-w-lg place-items-center overflow-hidden rounded-2xl shadow-[0_24px_60px_-24px_rgba(0,0,0,0.35)] ring-1 ring-mundo-black/10">
-        {events.map((event, index) => (
-          <EventCoverImage
-            key={event.id}
-            index={index}
-            imageUrl={event.imageUrl}
-            alt={event.title}
-            imageLayout={event.imageLayout}
-          />
-        ))}
-      </HoverSliderImageWrap>
-    </div>
+      <h3 className="mt-4 text-balance font-futura-500 text-[7.4vw] font-medium uppercase leading-[0.9] tracking-[-0.03em] sm:text-[4vw] lg:mt-5 lg:text-[2.3vw]">
+        {event.title}
+      </h3>
+      <p className="mt-2 font-futura-400 text-[15px] text-mundo-white/65 lg:text-[17px]">
+        {clubEventDateLabel(event)}, {event.location}
+      </p>
+      {cta ? (
+        <Link
+          href={cta.href}
+          className="inline-flex min-h-11 items-center font-futura-500 text-[17px] underline-offset-4 hover:underline"
+        >
+          {cta.label}
+        </Link>
+      ) : null}
+    </li>
   );
 }
 
 export function MundoClubEvents() {
+  const listRef = useRef<HTMLUListElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const events = listClubEvents();
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const update = () =>
+      setEdge({
+        start: list.scrollLeft < 8,
+        end: list.scrollLeft + list.clientWidth > list.scrollWidth - 8,
+      });
+    update();
+    list.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      list.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  const move = (direction: 1 | -1) => {
+    const list = listRef.current;
+    const poster = list?.firstElementChild;
+    if (!list || !poster) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollBy({
+      left: direction * poster.clientWidth * 2,
+      behavior: reduced ? "auto" : "smooth",
+    });
+  };
+
+  const arrowClass =
+    "flex size-12 items-center justify-center transition-opacity disabled:opacity-25";
+
   return (
     <section
-      className="bg-[#F2F2F2] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
-      aria-label="Eventi Mundo Club"
+      className="overflow-hidden bg-black pb-20 pt-14 text-mundo-white lg:pb-28 lg:pt-[6vw]"
+      aria-labelledby="club-events-title"
     >
-      <div className="container mx-auto max-w-7xl">
-        <HoverSlider className="min-h-[min(70vh,720px)] place-content-center">
-          <p className="mb-8 font-futura-500 text-xs font-medium uppercase tracking-[0.2em] text-mundo-black/55">
-            / Eventi
-          </p>
-
-          <MobileEventsList />
-          <DesktopEventsLayout />
-        </HoverSlider>
+      <div className="mb-6 flex items-end justify-between px-4 sm:px-6 lg:mb-[2.4vw] lg:px-10">
+        <h2
+          id="club-events-title"
+          className="font-futura-500 text-[26vw] font-medium uppercase leading-[0.88] tracking-[-0.03em] md:text-[17vw]"
+        >
+          Eventi
+        </h2>
+        <div className="hidden gap-2 md:flex">
+          <button
+            type="button"
+            aria-label="Eventi precedenti"
+            disabled={edge.start}
+            onClick={() => move(-1)}
+            className={arrowClass}
+          >
+            <ArrowLeft className="size-8" strokeWidth={1.5} />
+          </button>
+          <button
+            type="button"
+            aria-label="Eventi successivi"
+            disabled={edge.end}
+            onClick={() => move(1)}
+            className={arrowClass}
+          >
+            <ArrowRight className="size-8" strokeWidth={1.5} />
+          </button>
+        </div>
       </div>
+
+      <ul
+        ref={listRef}
+        tabIndex={0}
+        aria-label="Locandine degli eventi"
+        className="scrollbar-hide flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 sm:scroll-px-6 sm:px-6 lg:scroll-px-10 lg:gap-5 lg:px-10"
+      >
+        {events.map((event) => (
+          <EventPoster key={event.id} event={event} />
+        ))}
+      </ul>
     </section>
   );
 }
