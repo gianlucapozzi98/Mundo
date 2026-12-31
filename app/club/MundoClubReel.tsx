@@ -35,7 +35,7 @@ export function MundoClubReel() {
   return (
     <section
       ref={sectionRef}
-      className="overflow-hidden bg-[#F2F2F2] px-4 py-16 sm:px-6 lg:px-10 lg:py-[7vw]"
+      className="overflow-hidden bg-[#EFF1EE] py-16 md:px-6 lg:px-10 lg:py-[7vw]"
     >
       <motion.div
         style={reducedMotion ? undefined : { scale }}
@@ -48,7 +48,8 @@ export function MundoClubReel() {
           playsInline
           preload="none"
           aria-label="Montaggio di foto delle serate Mundo Castle e Trendt Vision"
-          className="absolute inset-0 size-full object-cover"
+          // Sborda di 2px: agli arrotondamenti la copertina spunterebbe dai bordi.
+          className="absolute -inset-0.5 size-[calc(100%+4px)] max-w-none object-cover"
         >
           <source
             src="/videos/mundo-club-reel.mp4"
